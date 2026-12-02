@@ -1,0 +1,226 @@
+@import "tailwindcss";
+
+/*
+ * Wichtler look: candlelight and knitwear. Oat white ground, ember orange as the only accent,
+ * Fraunces for headings and word codes, Figtree for text. Dark mode is a winter night.
+ * Values are taken 1:1 from the Claude Design hand-off.
+ */
+:root {
+  --bg: #f4ecdf;
+  --surface: #fffaf2;
+  --surface2: #efe4d3;
+  --ink: #2a1f1a;
+  --muted: #6b5a4e;
+  --line: #ddcdb5;
+  --accent: #b4471f;
+  --accent-soft: #f6dccb;
+  --on-accent: #fff8ee;
+  --glow: #e39a2d;
+  --good: #2f6b47;
+  --good-soft: #dcebdd;
+  --danger: #a3261d;
+  --danger-soft: #f7dad4;
+  --on-danger: #fff8ee;
+  --knit1: #e7d9c4;
+  --knit2: #d9c5a8;
+  --env: #e9d7b9;
+  --env2: #dcc39e;
+  --flap: #d7bc93;
+  --scrim: rgba(42, 31, 26, 0.45);
+  --shadow: 0 1px 0 rgba(42, 31, 26, 0.04), 0 10px 28px -14px rgba(42, 31, 26, 0.28);
+  --shadow-pop: 0 18px 40px -16px rgba(42, 31, 26, 0.45);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16151c;
+    --surface: #211e28;
+    --surface2: #2b2733;
+    --ink: #f3e8d8;
+    --muted: #b9aa99;
+    --line: #3b3644;
+    --accent: #f0a24e;
+    --accent-soft: #3d2e22;
+    --on-accent: #1c1712;
+    --glow: #f6c177;
+    --good: #8cc59d;
+    --good-soft: #1f3328;
+    --danger: #f08a7e;
+    --danger-soft: #3d2226;
+    --on-danger: #1c1712;
+    --knit1: #1e1c25;
+    --knit2: #29252f;
+    --env: #3b3444;
+    --env2: #302a38;
+    --flap: #4a4155;
+    --scrim: rgba(8, 6, 12, 0.6);
+    --shadow: 0 1px 0 rgba(0, 0, 0, 0.2), 0 12px 30px -14px rgba(0, 0, 0, 0.7);
+    --shadow-pop: 0 18px 40px -16px rgba(0, 0, 0, 0.8);
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface2: var(--surface2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-glow: var(--glow);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-on-danger: var(--on-danger);
+  --color-env: var(--env);
+  --color-env2: var(--env2);
+  --color-flap: var(--flap);
+  --color-scrim: var(--scrim);
+  --shadow-card: var(--shadow);
+  --shadow-pop: var(--shadow-pop);
+  --font-sans: "Figtree Variable", system-ui, sans-serif;
+  --font-serif: "Fraunces Variable", Georgia, serif;
+}
+
+@layer base {
+  html,
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  :where(input, textarea, select, button, a, [role="menuitem"]):focus-visible {
+    outline: 3px solid var(--glow);
+    outline-offset: 2px;
+  }
+
+  a {
+    color: var(--accent);
+  }
+
+  a:hover {
+    color: var(--ink);
+  }
+}
+
+@utility knit {
+  background-color: var(--knit1);
+  background-image:
+    linear-gradient(135deg, var(--knit2) 25%, transparent 25%),
+    linear-gradient(225deg, var(--knit2) 25%, transparent 25%),
+    linear-gradient(315deg, var(--knit2) 25%, transparent 25%),
+    linear-gradient(45deg, var(--knit2) 25%, transparent 25%);
+  background-size: 14px 14px;
+  background-position:
+    -7px 0,
+    -7px 0,
+    0 0,
+    0 0;
+}
+
+@utility knit-lg {
+  background-color: var(--knit1);
+  background-image:
+    linear-gradient(135deg, var(--knit2) 25%, transparent 25%),
+    linear-gradient(225deg, var(--knit2) 25%, transparent 25%),
+    linear-gradient(315deg, var(--knit2) 25%, transparent 25%),
+    linear-gradient(45deg, var(--knit2) 25%, transparent 25%);
+  background-size: 28px 28px;
+  background-position:
+    -14px 0,
+    -14px 0,
+    0 0,
+    0 0;
+}
+
+@keyframes wflick {
+  0%,
+  100% {
+    transform: scale(1) rotate(-2deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.08, 0.94) rotate(2deg);
+    opacity: 0.85;
+  }
+}
+
+@keyframes wpulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes wbob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes wtwinkle {
+  0%,
+  100% {
+    transform: scale(0.6) rotate(0);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scale(1.1) rotate(20deg);
+    opacity: 1;
+  }
+}
+
+@utility animate-flick {
+  animation: wflick 2.4s ease-in-out infinite;
+  transform-origin: 50% 90%;
+}
+
+@utility skel {
+  animation: wpulse 1.4s ease-in-out infinite;
+  background: var(--surface2);
+}
+
+@utility animate-bob {
+  animation: wbob 2.8s ease-in-out infinite;
+}
+
+@utility animate-twinkle {
+  animation: wtwinkle 1.8s ease-in-out infinite;
+}
+
+/* !important is the point here: reduced motion must win over every component's own timing. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    /* biome-ignore lint/complexity/noImportantStyles: must override component timings */
+    animation-duration: 0.01ms !important;
+    /* biome-ignore lint/complexity/noImportantStyles: must override component timings */
+    animation-iteration-count: 1 !important;
+    /* biome-ignore lint/complexity/noImportantStyles: must override component timings */
+    transition-duration: 0.01ms !important;
+  }
+}
